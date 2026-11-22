@@ -80,9 +80,10 @@ All functions accept an iterable of numbers. Empty data raises `ValueError`; non
 
 ## Run tests
 
-From the `HW10` directory:
+From the `HW10` directory, install the project in editable mode and run the tests:
 
 ```bash
+python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
