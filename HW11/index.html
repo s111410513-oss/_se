@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>SmartBridge｜智慧橋梁監測系統</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">SB</span><span>SMART<span class="brand-light">BRIDGE</span><small>STRUCTURAL INTELLIGENCE</small></span></a>
+      <div class="nav-label">監測平台</div>
+      <a class="nav-item active" href="#overview"><span>▦</span> 總覽儀表板</a>
+      <a class="nav-item" href="#sensors"><span>⌁</span> 感測器數據</a>
+      <a class="nav-item" href="#history"><span>◷</span> 監測紀錄</a>
+      <div class="sidebar-bottom"><div class="live-dot"></div><span>系統運作中</span><small>DEMO ENVIRONMENT</small></div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div><div class="eyebrow">INFRASTRUCTURE / MONITORING</div><h1>智慧橋梁監測中心</h1><p class="subtitle">透過感測數據掌握橋梁結構健康狀態</p></div>
+        <div class="top-actions"><span class="system-pill"><i></i> ONLINE</span><button id="refreshBtn" class="refresh-btn">↻ 更新數據</button></div>
+      </header>
+
+      <section class="bridge-panel">
+        <div class="bridge-copy"><span class="section-kicker">BRIDGE OVERVIEW</span><h2>海灣跨海大橋</h2><p>結構健康監測系統 · 示範場域</p><div class="bridge-meta"><span>設計類型 <b>斜張橋</b></span><span>橋梁全長 <b>1,280 m</b></span><span>監測節點 <b>24 個</b></span></div></div>
+        <div class="bridge-visual" aria-label="橋梁示意圖"><div class="bridge-sun"></div><div class="bridge-lines"></div><div class="bridge-deck"></div><div class="tower tower-one"></div><div class="tower tower-two"></div><div class="cable cable-a"></div><div class="cable cable-b"></div><div class="water"></div><span class="visual-tag">STRUCTURE SCHEMATIC · NOT TO SCALE</span></div>
+      </section>
+
+      <section class="section-heading"><div><span class="section-kicker">LIVE METRICS</span><h2>即時監測數據</h2></div><span class="updated-at" id="lastUpdated">最後更新：--:--:--</span></section>
+      <section class="metric-grid" id="sensors">
+        <article class="metric-card"><div class="metric-top"><span>結構振動</span><span class="metric-icon">〰</span></div><div class="metric-value"><strong id="vibration">2.4</strong><small>mm/s</small></div><div class="metric-foot"><span class="status normal" id="vibrationStatus">正常</span><span>安全值 ≤ 5.0</span></div><div class="meter"><i id="vibrationMeter" style="width:48%"></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>橋面溫度</span><span class="metric-icon">♨</span></div><div class="metric-value"><strong id="temperature">28.6</strong><small>°C</small></div><div class="metric-foot"><span class="status normal" id="temperatureStatus">正常</span><span>參考值 0–45</span></div><div class="meter"><i id="temperatureMeter" style="width:64%"></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>結構位移</span><span class="metric-icon">↔</span></div><div class="metric-value"><strong id="displacement">4.2</strong><small>mm</small></div><div class="metric-foot"><span class="status normal" id="displacementStatus">正常</span><span>安全值 ≤ 10.0</span></div><div class="meter"><i id="displacementMeter" style="width:42%"></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>材料應力</span><span class="metric-icon">◈</span></div><div class="metric-value"><strong id="stress">126</strong><small>MPa</small></div><div class="metric-foot"><span class="status normal" id="stressStatus">正常</span><span>安全值 ≤ 200</span></div><div class="meter"><i id="stressMeter" style="width:63%"></i></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><span class="section-kicker">DATA ANALYTICS</span><h2>振動趨勢分析</h2></div><span class="chart-unit">mm/s</span></div><div class="chart-wrap"><canvas id="trendChart" aria-label="振動趨勢折線圖"></canvas></div><div class="chart-legend"><span><i></i> 結構振動</span><span>最近 12 次量測</span></div></article>
+        <article class="panel"><div class="panel-heading"><div><span class="section-kicker">SENSOR NETWORK</span><h2>感測器狀態</h2></div><span class="count-badge">24 NODES</span></div><div class="sensor-list"><div><span class="sensor-symbol">V</span><span><b>振動感測器</b><small>VB-001 ~ VB-008</small></span><em>8 / 8 在線</em></div><div><span class="sensor-symbol">T</span><span><b>溫度感測器</b><small>TP-001 ~ TP-006</small></span><em>6 / 6 在線</em></div><div><span class="sensor-symbol">D</span><span><b>位移感測器</b><small>DP-001 ~ DP-006</small></span><em>6 / 6 在線</em></div><div><span class="sensor-symbol">S</span><span><b>應力感測器</b><small>ST-001 ~ ST-004</small></span><em>4 / 4 在線</em></div></div></article>
+      </section>
+
+      <section class="panel history-panel" id="history"><div class="panel-heading"><div><span class="section-kicker">EVENT LOG</span><h2>最新監測紀錄</h2></div><span class="count-badge">LIVE LOG</span></div><div class="table-scroll"><table><thead><tr><th>時間</th><th>監測項目</th><th>量測數值</th><th>狀態</th><th>說明</th></tr></thead><tbody id="logBody"><tr><td>--:--:--</td><td>系統初始化</td><td>—</td><td><span class="status normal">完成</span></td><td>監測平台已啟動</td></tr></tbody></table></div></section>
+      <footer>SMARTBRIDGE · 智慧工程監測概念展示 <span>本作品為前端模擬系統，非實際橋梁監測設備</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
