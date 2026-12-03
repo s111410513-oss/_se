@@ -6,6 +6,9 @@ from tools import run_tool
 
 load_dotenv()
 
+# 僅保存在程式記憶體中；程式結束後就會消失。
+conversation_response_id = None
+
 TOOLS = [
     {
         "type": "function",
@@ -39,7 +42,15 @@ TOOLS = [
 ]
 
 
+def reset_conversation():
+    """清除目前執行期間的對話狀態。"""
+    global conversation_response_id
+    conversation_response_id = None
+
+
 def run_agent(question, max_tool_calls=5):
+    global conversation_response_id
+
     api_key = os.getenv("OPENAI_API_KEY")
     model = os.getenv("OPENAI_MODEL")
 
@@ -56,13 +67,16 @@ def run_agent(question, max_tool_calls=5):
         "如果檢索不到資料，請誠實說明，不要捏造來源。"
     )
 
-    response = client.responses.create(
-        model=model,
-        instructions=instructions,
-        input=question,
-        tools=TOOLS
-    )
+    request = {
+        "model": model,
+        "instructions": instructions,
+        "input": question,
+        "tools": TOOLS
+    }
+    if conversation_response_id:
+        request["previous_response_id"] = conversation_response_id
 
+    response = client.responses.create(**request)
     total_calls = 0
 
     while True:
@@ -72,10 +86,10 @@ def run_agent(question, max_tool_calls=5):
         ]
 
         if not calls:
+            conversation_response_id = response.id
             return response.output_text or "模型沒有產生文字回應。"
 
         outputs = []
-
         for call in calls:
             total_calls += 1
             if total_calls > max_tool_calls:
