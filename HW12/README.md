@@ -41,7 +41,7 @@ pip install -r requirements.txt
 OPENAI_API_KEY=你的API金鑰
 OPENAI_MODEL=你的可用模型名稱
 ```
-執行：`python main.py`，輸入 exit 離開。
+執行：`python main.py`，輸入 exit 離開。\n\n執行本機工具測試：`python -m unittest discover -s tests`。
 
 ## 專題功能
 - OpenAI Responses API 對話。
